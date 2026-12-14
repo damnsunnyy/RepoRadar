@@ -49,3 +49,13 @@ Vanilla JavaScript modules, semantic HTML, and CSS. GitHub REST API. Hosted on G
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Project scope and engineering notes
+
+> **Project focus:** Browser-based explorer for public GitHub profiles and repositories with language summaries, search, filters and sorting.
+
+The app uses unauthenticated public GitHub API endpoints. Handle rate limits and partial results transparently; it does not access private repositories.
+
+### Verification status
+
+Build, automated tests, accessibility, responsive behaviour, deployment availability and Lighthouse metrics must be recorded from an actual run. No score or live availability is asserted until measured.
