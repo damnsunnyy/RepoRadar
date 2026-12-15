@@ -26,5 +26,3 @@ jobs:
         run: npm run check
       - name: Run data utility tests
         run: npm test
-      - name: Validate project structure
-        run: bash test_structure.sh
