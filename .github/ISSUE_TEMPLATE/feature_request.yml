@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest a public profile exploration improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Data scope
+      options:
+        - label: This proposal uses public GitHub data only and does not require a personal access token.
+          required: true
