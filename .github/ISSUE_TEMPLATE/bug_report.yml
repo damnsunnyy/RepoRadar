@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a reproducible RepoRadar issue
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Observed behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: username
+    attributes:
+      label: Public GitHub username tested
+      description: Use a public username only.
+  - type: textarea
+    id: details
+    attributes:
+      label: Error message or unexpected result
