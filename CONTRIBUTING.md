@@ -7,7 +7,6 @@ RepoRadar reads public GitHub profile and repository data through the unauthenti
 ```bash
 npm run check
 npm test
-bash test_structure.sh
 python -m http.server 4173
 ```
 
