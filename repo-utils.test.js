@@ -12,9 +12,9 @@ import {
 } from "./repo-utils.js";
 
 const repositories = [
-  { name: "alpha", description: "A JavaScript tool", language: "JavaScript", stargazers_count: 2, forks_count: 1, created_at: "2024-01-01", updated_at: "2025-01-01" },
-  { name: "beta", description: "A Python API", language: "Python", stargazers_count: 10, forks_count: 3, created_at: "2023-01-01", updated_at: "2024-01-01" },
-  { name: "gamma", description: "Another JS utility", language: "JavaScript", stargazers_count: 5, forks_count: 2, created_at: "2022-01-01", updated_at: "2026-01-01" },
+  { name: "alpha", description: "A JavaScript tool", language: "JavaScript", stargazers_count: 2, forks_count: 1, size: 30, created_at: "2024-01-01", updated_at: "2025-01-01" },
+  { name: "beta", description: "A Python API", language: "Python", stargazers_count: 10, forks_count: 3, size: 400, created_at: "2023-01-01", updated_at: "2024-01-01" },
+  { name: "gamma", description: "Another JS utility", language: "JavaScript", stargazers_count: 5, forks_count: 2, size: 90, created_at: "2022-01-01", updated_at: "2026-01-01" },
 ];
 
 test("escapes HTML-sensitive characters", () => {
@@ -32,6 +32,8 @@ test("repository sorting supports stars, update time, creation time, and name", 
   assert.deepEqual(filterAndSortRepositories(repositories, { sort: "updated" }).map((repo) => repo.name), ["gamma", "alpha", "beta"]);
   assert.deepEqual(filterAndSortRepositories(repositories, { sort: "created" }).map((repo) => repo.name), ["alpha", "beta", "gamma"]);
   assert.deepEqual(filterAndSortRepositories(repositories, { sort: "name" }).map((repo) => repo.name), ["alpha", "beta", "gamma"]);
+  assert.deepEqual(filterAndSortRepositories(repositories, { sort: "forks" }).map((repo) => repo.name), ["beta", "gamma", "alpha"]);
+  assert.deepEqual(filterAndSortRepositories(repositories, { sort: "size" }).map((repo) => repo.name), ["beta", "gamma", "alpha"]);
 });
 
 test("language totals ignore null languages and sort by count", () => {
