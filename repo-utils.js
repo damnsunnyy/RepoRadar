@@ -66,7 +66,11 @@ export function filterAndSortRepositories(repositories, { query = "", language =
       const key = sort === "updated" ? "updated_at" : "created_at";
       return new Date(right[key]).getTime() - new Date(left[key]).getTime();
     }
-    if (sort === "name") return String(left.name).localeCompare(String(right.name));
+    if (sort === "name") return String(left.name ?? "").localeCompare(String(right.name ?? ""));
+    if (sort === "forks") return (Number(right.forks_count) || 0) - (Number(left.forks_count) || 0)
+      || (Number(right.stargazers_count) || 0) - (Number(left.stargazers_count) || 0);
+    if (sort === "size") return (Number(right.size) || 0) - (Number(left.size) || 0)
+      || (Number(right.stargazers_count) || 0) - (Number(left.stargazers_count) || 0);
     return (Number(right.stargazers_count) || 0) - (Number(left.stargazers_count) || 0);
   });
 }
